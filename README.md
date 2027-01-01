@@ -1,5 +1,7 @@
 # Starrail Cards
 
+[Documentation](https://mr-lord-rex.github.io/starrail-cards/) · [Card gallery](https://mr-lord-rex.github.io/starrail-cards/examples/)
+
 Render Honkai: Star Rail profiles and builds as Pillow images with Python.
 
 ## Installation
