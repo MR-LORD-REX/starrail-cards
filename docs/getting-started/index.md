@@ -1,9 +1,9 @@
 # Render your first card
 
-Use Python 3.11 or later. From the repository root, install the package in your active environment.
+Use Python 3.11 or later and install the published package in your active environment.
 
 ```sh
-python -m pip install -e .
+pip install starrail-cards
 ```
 
 The package includes the fonts, layout assets and translations. It installs [hoyo-py](https://mr-lord-rex.github.io/hoyo-py/) and [hsr-opt](https://pypi.org/project/hsr-opt/) automatically. Scoring is opt-in.
@@ -52,7 +52,7 @@ This saves `showcase.png` and, if a build is available, `portrait.png`. The firs
 The documentation dependencies are optional. From the checkout, run
 
 ```sh
-python -m pip install -e ".[docs]"
+pip install "starrail-cards[docs]"
 python -m mkdocs build --strict
 python -m mkdocs serve
 ```

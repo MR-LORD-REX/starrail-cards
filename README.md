@@ -1,22 +1,19 @@
 # Starrail Cards
 
-Generate Honkai: Star Rail cards in Python from an Enka showcase or HoYoLAB record. Each async call returns one RGB Pillow image. Choose from 13 languages, use your own character artwork, or render another view from the same SDK response.
+Render Honkai: Star Rail profiles and builds as Pillow images with Python.
 
-[Get started](docs/getting-started/index.md) · [Browse the card gallery](docs/examples/index.md) · [Read the API guide](docs/index.md)
-
-## Install from a checkout
-
-Use Python 3.11 or later. From the repository root, run
+## Installation
 
 ```sh
-python -m pip install -e .
+pip install starrail-cards
 ```
 
-The package installs [hoyo-py](https://pypi.org/project/hoyo-py/) for game data and [hsr-opt](https://pypi.org/project/hsr-opt/) for optional scoring. Fonts, layout assets and translations ship in the wheel.
+Requires Python 3.11 or newer.
 
-## Render a public build
+## Simple example
 
-Enka needs a game UID with a visible showcase. Use the exact character or form ID from the profile.
+Render one card from a public Enka showcase. Replace the example UID with a
+game UID that has a visible showcase.
 
 ```python
 import asyncio
@@ -25,48 +22,31 @@ from contextlib import closing
 from starrail_cards import StarrailCards
 
 
-async def main(uid: str) -> None:
+async def main() -> None:
     async with StarrailCards.EnkaCards(lang="en") as cards:
-        profile = await cards.profile_card(uid)
-        with closing(profile.card) as image:
-            await asyncio.to_thread(image.save, "showcase.png")
-        if not profile.profile_characters:
-            return
-        character = profile.profile_characters[0]
-        result = await cards.character_card(
-            uid, character.id, template=2, show_name=False, show_uid=False
-        )
+        result = await cards.profile_card("800000000")
         with closing(result.card) as image:
-            await asyncio.to_thread(image.save, "build.png")
+            await asyncio.to_thread(image.save, "profile.png")
 
 
-asyncio.run(main(input("Game UID: ").strip()))
+asyncio.run(main())
 ```
 
-![A landscape character card with equipment, stats and traces](docs/examples/enka-character.jpg)
+## Providers
 
-## Choose a provider
-
-| Provider | Access | Cards |
+| Provider | Methods | Access |
 | --- | --- | --- |
-| `EnkaCards` | Public showcase | Profile and character |
-| `HoyolabCards` | Configured account | Account overview, banners, events, endgame schedule, Memory of Chaos, Pure Fiction, Apocalyptic Shadow, Anomaly Arbitration and Currency Wars |
-| `HoyolabCards` | Matching `private_cookies` on each request | Full character roster, owner build, real-time notes, achievements and exploration |
+| `EnkaCards` | `profile_card`, `character_card` | Public showcase and featured builds |
+| `HoyolabCards` | `info_card`, `banners_card`, `events_card`, `endgame_card`, `moc_card`, `pf_card`, `shadow_card`, `anomaly_card`, `cw_card` | Public records and schedules |
+| `HoyolabCards` | `profile_card`, `character_card`, `notes_card`, `achievements_card`, `exploration_card` | Owner data with matching account credentials |
 
-Both classes are also available directly from `starrail_cards`. See [account setup](docs/getting-started/accounts.md) for the difference between a game UID and a HoYoLAB account ID.
+## Credits
 
-- **Characters** use `template=1` for landscape and `template=2` for portrait. Scoring defaults to off. A live `benchmark=True` sends build details to the optimizer with player identity removed by the SDK.
-- **Navigation** is available without keeping raw data. Set `need_data=True` to reuse a response with `await render_from_data(...)`. For fully offline drawing, call `render(...)` with typed data and optional image bytes.
-- **Privacy** controls change the image only. Treat returned owner data, progress and images as private. Keep credentials outside version control.
-- **Caching** is limited to downloaded artwork in `.starrail_cache/`. The SDK manages game data and metadata. Use `async with` or `await cards.close()` to release owned resources.
+Public showcase and character data tables are provided by
+[Enka.Network](https://enka.network/). Official game data and HoYoLAB account
+services are provided by [HoYoverse](https://www.hoyolab.com/home).
 
-## Work on the project
-
-```sh
-python -m pip install -e ".[test,docs]"
-python -m pytest -q
-python -m build
-python -m mkdocs build --strict
-```
-
-Tests run offline. The [example renderer](main.py) is a separate live command. Read the [gallery instructions](docs/examples/index.md) before running it with your own account.
+Honkai: Star Rail, its characters, artwork and game assets are the property of
+HoYoverse and their respective rights holders. Starrail Cards is an independent
+community project and is not affiliated with HoYoverse, Enka.Network or
+HoYoLAB. Provider names and links are included for attribution.

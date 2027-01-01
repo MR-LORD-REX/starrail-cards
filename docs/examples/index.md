@@ -127,7 +127,7 @@ The public and personal variants use the same response. Only the personal calend
 Run these commands from the repository root after [configuring the owner's account](../getting-started/accounts.md). The script needs a visible Enka showcase, an accessible HoYoLAB roster and at least one exploration world. It selects featured characters that also appear in the roster.
 
 ```sh
-python -m pip install -e ".[docs]"
+pip install "starrail-cards[docs]"
 python main.py
 python -m mkdocs build --strict
 ```
