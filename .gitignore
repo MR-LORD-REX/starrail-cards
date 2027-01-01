@@ -1,2 +1,17 @@
 .env
 enka_hsr_loc.json
+.starrail_cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+build/
+dist/
+site/
+main.py
+plan.md
+test.py

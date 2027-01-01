@@ -1,0 +1,8 @@
+include README.md
+include LICENSE.txt
+include pyproject.toml
+include src/starrail_cards/version.py
+include src/starrail_cards/py.typed
+recursive-include src/starrail_cards/assets *
+recursive-include src/starrail_cards/locales *.json
+include tests/character_fixtures.py

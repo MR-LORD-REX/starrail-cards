@@ -1,0 +1,116 @@
+site_name: Starrail Cards
+site_description: Render Honkai Star Rail builds, profiles and game records with Python and Pillow.
+theme:
+  name: material
+  font: false
+  icon:
+    logo: material/star-four-points-box-outline
+  palette:
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Use light theme
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Use dark theme
+  features:
+    - content.code.copy
+    - navigation.indexes
+    - navigation.tabs
+    - navigation.top
+    - search.highlight
+    - toc.follow
+extra_css:
+  - stylesheets/cards.css
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options:
+            docstring_style: google
+            show_source: false
+            show_root_heading: true
+            show_root_full_path: false
+            show_signature_annotations: true
+            separate_signature: true
+            signature_crossrefs: false
+            show_bases: false
+            heading_level: 3
+            line_length: 76
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+  - toc:
+      permalink: true
+validation:
+  nav:
+    omitted_files: warn
+    not_found: warn
+    absolute_links: warn
+  links:
+    not_found: warn
+    absolute_links: warn
+    unrecognized_links: warn
+    anchors: warn
+nav:
+  - Home: index.md
+  - Getting started:
+      - getting-started/index.md
+      - HoYoLAB accounts: getting-started/accounts.md
+      - Borrow an SDK client: getting-started/clients.md
+  - Enka:
+      - clients/enka/index.md
+      - Showcase: clients/enka/profile_card.md
+      - Character: clients/enka/character_card.md
+  - HoYoLAB:
+      - clients/hoyolab/index.md
+      - Profiles:
+          - Account overview: clients/hoyolab/info_card.md
+          - Owner roster: clients/hoyolab/profile_card.md
+          - Character: clients/hoyolab/character_card.md
+      - Calendars:
+          - Warp schedule: clients/hoyolab/banners_card.md
+          - Events: clients/hoyolab/events_card.md
+          - Endgame schedule: clients/hoyolab/endgame_card.md
+      - Battles:
+          - Memory of Chaos: clients/hoyolab/moc_card.md
+          - Pure Fiction: clients/hoyolab/pf_card.md
+          - Apocalyptic Shadow: clients/hoyolab/shadow_card.md
+          - Anomaly Arbitration: clients/hoyolab/anomaly_card.md
+          - Currency Wars: clients/hoyolab/cw_card.md
+      - Owner progress:
+          - Real-time notes: clients/hoyolab/notes_card.md
+          - Achievements: clients/hoyolab/achievements_card.md
+          - Exploration: clients/hoyolab/exploration_card.md
+  - Guides:
+      - Templates and artwork: guides/artwork.md
+      - Benchmark scoring: guides/scoring.md
+      - Navigation and replay: guides/replay.md
+      - Offline rendering: guides/offline.md
+      - Languages and time: guides/localization.md
+      - Artwork cache: guides/cache.md
+      - Privacy: guides/privacy.md
+      - Errors and cleanup: guides/lifecycle.md
+  - Models:
+      - models/index.md
+      - Results: models/results.md
+      - Navigation: models/navigation.md
+      - Render options: models/options.md
+  - Gallery: examples/index.md
+  - Developers:
+      - Changelog: changelog.md
+      - Architecture: developers/architecture.md
+      - Contribution guide: developers/contribution.md
+      - Code of conduct: developers/code-of-conduct.md

@@ -1,0 +1,76 @@
+.md-header, .md-tabs {
+  --md-primary-fg-color: #16213d;
+  --md-primary-bg-color: #f7f7f4;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #93c8ff;
+  --md-primary-bg-color: #111828;
+  --md-accent-fg-color: #ffcf85;
+  --md-accent-bg-color: #111828;
+  --md-default-bg-color: #111828;
+  --md-default-fg-color--light: #eee8df;
+}
+
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #25579a;
+  --md-accent-fg-color: #81460c;
+  --md-default-fg-color--light: #25304c;
+}
+
+:root {
+  --md-text-font: system-ui, sans-serif;
+  --md-code-font: ui-monospace, "Cascadia Mono", monospace;
+}
+
+.md-typeset h1 {
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+
+.md-typeset .md-button {
+  margin-block-end: 0.4rem;
+}
+
+.md-typeset .gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.md-typeset .gallery p {
+  margin: 0;
+}
+
+.md-typeset .gallery a:has(img), .md-typeset a.card-preview {
+  display: block;
+  margin-block: 0.4rem;
+}
+
+.md-typeset .gallery img, .md-typeset a.card-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.3rem;
+  box-shadow: 0 0.2rem 0.8rem #0002;
+}
+
+.md-typeset a.card-preview {
+  margin-inline: auto;
+  max-width: 30rem;
+}
+
+.md-typeset a.card-preview.landscape {
+  max-width: 100%;
+}
+
+.md-typeset a.card-preview:focus-visible, .md-typeset .gallery a:focus-visible {
+  outline: 0.15rem solid var(--md-accent-fg-color);
+  outline-offset: 0.18rem;
+}
+
+.md-typeset .doc-signature, .md-typeset .doc-signature code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
