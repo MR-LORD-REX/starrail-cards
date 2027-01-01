@@ -45,7 +45,9 @@ asyncio.run(main(input("Game UID: ").strip()))
 ## Credits
 
 Public showcase and character data tables are provided by
-[Enka.Network](https://enka.network/). Official game data and HoYoLAB account
+[Enka.Network](https://enka.network/).
+
+Official game data and HoYoLAB account
 services are provided by [HoYoverse](https://www.hoyolab.com/home).
 
 Honkai: Star Rail, its characters, artwork and game assets are the property of
