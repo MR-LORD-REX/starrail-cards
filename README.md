@@ -12,8 +12,8 @@ Requires Python 3.11 or newer.
 
 ## Simple example
 
-Render one card from a public Enka showcase. Replace the example UID with a
-game UID that has a visible showcase.
+Render one card from a public Enka showcase. Enter a game UID that has a
+visible showcase.
 
 ```python
 import asyncio
@@ -22,14 +22,14 @@ from contextlib import closing
 from starrail_cards import StarrailCards
 
 
-async def main() -> None:
+async def main(uid: str) -> None:
     async with StarrailCards.EnkaCards(lang="en") as cards:
-        result = await cards.profile_card("800000000")
+        result = await cards.profile_card(uid)
         with closing(result.card) as image:
             await asyncio.to_thread(image.save, "profile.png")
 
 
-asyncio.run(main())
+asyncio.run(main(input("Game UID: ").strip()))
 ```
 
 ## Providers
